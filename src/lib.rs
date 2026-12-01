@@ -101,6 +101,7 @@ pub trait Fro {
 pub enum TaskResult {
     Usize(usize),
     String(String),
+    I32(i32),
 }
 
 impl Display for TaskResult {
@@ -108,6 +109,7 @@ impl Display for TaskResult {
         match self {
             TaskResult::Usize(value) => write!(f, "{}", value),
             TaskResult::String(value) => write!(f, "{}", value.clone()),
+            TaskResult::I32(value) => write!(f, "{}", value),
         }
     }
 }

@@ -69,14 +69,14 @@ impl Solution for DustyShed {
 
         let ans: i32 = heap.into_iter().map(|Reverse((_, k))| k).product();
 
-        TaskResult::Usize(ans.try_into().unwrap())
+        TaskResult::I32(ans)
     }
 
     fn gold(&self) -> TaskResult {
         let mut heap = BinaryHeap::new();
         let mut ans: i32 = 0;
 
-        // Plain max heap this time, so you get 3 smallest entries
+        // Max heap this time, so you get 3 smallest entries
         for (k, v) in &self.common {
             heap.push(Reverse((v, k)));
         }
@@ -90,7 +90,7 @@ impl Solution for DustyShed {
             ans = k1 * k2 * k3;
         }
 
-        TaskResult::Usize(ans.try_into().unwrap())
+        TaskResult::I32(ans)
     }
 }
 
@@ -109,7 +109,7 @@ mod tests {
         let queue = DustyShed::fro(&test_data);
 
         assert_eq!(queue.silver(), TaskResult::Usize(186276));
-        assert_eq!(queue.gold(), TaskResult::Usize(0));
+        assert_eq!(queue.gold(), TaskResult::Usize(193050));
     }
 
     #[test]
@@ -117,7 +117,7 @@ mod tests {
         let real_data = read_data_from_file("input/2026/real/01.txt");
         let queue = DustyShed::fro(&real_data);
 
-        assert_eq!(queue.silver(), TaskResult::Usize(0));
-        assert_eq!(queue.gold(), TaskResult::Usize(0));
+        assert_eq!(queue.silver(), TaskResult::Usize(26547168));
+        assert_eq!(queue.gold(), TaskResult::Usize(44242704));
     }
 }
