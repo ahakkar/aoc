@@ -2,7 +2,7 @@
  * 2015 Advent of Code with Rust
  * Author: Antti Hakkarainen
  * https://github.com/ahakkar/
-**/
+ **/
 
 #![allow(dead_code)]
 #![allow(unused_parens)]
@@ -48,6 +48,7 @@ impl Solution for Template {
 // For assisting functions
 impl Template {}
 
+// cargo test --lib y2026::day_XX
 // cargo test --lib day_XX
 #[cfg(test)]
 mod tests {

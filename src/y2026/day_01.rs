@@ -58,7 +58,7 @@ impl Solution for DustyShed {
     fn silver(&self) -> TaskResult {
         let mut heap = BinaryHeap::new();
 
-        // Sort dict with capped min-heap ordered by value
+        // Min-heap ordered by value
         for (k, v) in &self.common {
             heap.push(Reverse((v, k)));
 
@@ -108,8 +108,8 @@ mod tests {
         let test_data = read_data_from_file("input/2026/test/01.txt");
         let queue = DustyShed::fro(&test_data);
 
-        assert_eq!(queue.silver(), TaskResult::Usize(186276));
-        assert_eq!(queue.gold(), TaskResult::Usize(193050));
+        assert_eq!(queue.silver(), TaskResult::I32(186276));
+        assert_eq!(queue.gold(), TaskResult::I32(193050));
     }
 
     #[test]
@@ -117,7 +117,7 @@ mod tests {
         let real_data = read_data_from_file("input/2026/real/01.txt");
         let queue = DustyShed::fro(&real_data);
 
-        assert_eq!(queue.silver(), TaskResult::Usize(26547168));
-        assert_eq!(queue.gold(), TaskResult::Usize(44242704));
+        assert_eq!(queue.silver(), TaskResult::I32(26547168));
+        assert_eq!(queue.gold(), TaskResult::I32(44242704));
     }
 }
