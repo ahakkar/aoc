@@ -2,7 +2,7 @@
  * 2015 Advent of Code with Rust
  * Author: Antti Hakkarainen
  * https://github.com/ahakkar/
-**/
+ **/
 
 #![allow(dead_code)]
 #![allow(unused_parens)]
@@ -133,14 +133,10 @@ impl Solution for DoesntHeHaveInternElvesForThis {
 impl DoesntHeHaveInternElvesForThis {
     // ab, cd, pq, xy
     fn is_invalid(c1: char, c2: char) -> bool {
-        if (c1 == 'a' && c2 == 'b')
+        (c1 == 'a' && c2 == 'b')
             || (c1 == 'c' && c2 == 'd')
             || (c1 == 'p' && c2 == 'q')
             || (c1 == 'x' && c2 == 'y')
-        {
-            return true;
-        }
-        false
     }
 }
 

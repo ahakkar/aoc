@@ -2,7 +2,7 @@
  * 2025 Advent of Code with Rust
  * Author: Antti Hakkarainen
  * https://github.com/ahakkar/
-**/
+ **/
 
 #![allow(dead_code)]
 #![allow(unused_parens)]
@@ -100,7 +100,7 @@ impl Solution for ChristmasTreeFarm {
     fn silver(&self) -> TaskResult {
         let mut valid = 0;
         for (i, puzzle) in self.puzzles.iter().enumerate() {
-            println!("{} {:?}", puzzle.0, puzzle.1);
+            // println!("{} {:?}", puzzle.0, puzzle.1);
 
             let size = puzzle.0;
             let parts = &puzzle.1;

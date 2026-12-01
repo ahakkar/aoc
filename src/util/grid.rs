@@ -83,17 +83,16 @@ impl<T> XyGrid<T> for Grid<T> {
     where
         T: Clone,
     {
-        let o: Orientation;
         let dx = (a.x - b.x).abs();
         let dy = (a.y - b.y).abs();
 
-        if dx == 0 && dy > 0 {
-            o = Orientation::Vertical;
+        let o: Orientation = if dx == 0 && dy > 0 {
+            Orientation::Vertical
         } else if dx > 0 && dy == 0 {
-            o = Orientation::Horizontal;
+            Orientation::Horizontal
         } else {
             panic!("Unsupported orientation");
-        }
+        };
 
         match o {
             Orientation::Horizontal => {

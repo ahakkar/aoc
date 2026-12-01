@@ -9,20 +9,20 @@ rust-version = "1.91.1"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-clap = { version = "4.5.53", features = ["derive", "cargo"] }
-colored = "3.0.0"
+clap = { version = "4.6.10", features = ["derive", "cargo"] }
+colored = "3.1.1"
 geo = "0.32.0"
-good_lp = "1.14.2"
-grid = "1.0.0"
+good_lp = "1.15.3"
+grid = "1.0.1"
 itertools = "0.14.0"
-lazy_static = "1.5.0"
-md5 = "0.8.0"
-ndarray = "0.17.1"
-num-integer = "0.1.46"
-pathfinding = "4.14.0"
+lazy_static = "1.5.1"
+md5 = "0.8.1"
+ndarray = "0.17.2"
+num-integer = "0.1.47"
+pathfinding = "4.17.0"
 petgraph = "0.8.3"
-rayon = "1.11.0"
-regex = "1.12.2"
+rayon = "1.12.0"
+regex = "1.13.2"
 
 #[profile.release]
 #codegen-units = 1

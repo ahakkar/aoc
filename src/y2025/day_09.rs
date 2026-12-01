@@ -2,7 +2,7 @@
  * 2025 Advent of Code with Rust
  * Author: Antti Hakkarainen
  * https://github.com/ahakkar/
-**/
+ **/
 
 use std::collections::HashSet;
 
@@ -108,10 +108,7 @@ impl MovieTheater {
         let diagonal2_ok = self.allowed_points.contains(&(*x1, *y0))
             && self.allowed_points.contains(&(*x0, *y1));
 
-        if !diagonal1_ok && !diagonal2_ok {
-            return false;
-        }
-        true
+        !(!diagonal1_ok && !diagonal2_ok)
     }
 
     fn rect_from_coords(&self, x0: i64, x1: i64, y0: i64, y1: i64) -> Polygon<f64> {
