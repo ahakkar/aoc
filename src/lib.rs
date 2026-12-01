@@ -83,6 +83,10 @@ pub mod y2025 {
     pub mod day_12;
 }
 
+pub mod y2026 {
+    pub mod day_01;
+}
+
 use std::{
     fmt::{self, Display},
     time::{Duration, Instant},
@@ -213,6 +217,10 @@ pub fn solve(year: &str, day: &str, input: &str) -> AocResult {
             "10" => run_solution::<y2025::day_10::Factory>(input),
             "11" => run_solution::<y2025::day_11::Reactor>(input),
             "12" => run_solution::<y2025::day_12::ChristmasTreeFarm>(input),
+            _ => unreachable!(),
+        },
+        "2026" => match day {
+            "01" => run_solution::<y2026::day_01::DustyShed>(input),
             _ => unreachable!(),
         },
         _ => unreachable!(),
