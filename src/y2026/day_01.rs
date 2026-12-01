@@ -18,30 +18,79 @@
 #![allow(clippy::useless_vec)]
 #![allow(clippy::collapsible_if)]
 
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
+use std::collections::HashMap;
+
+use petgraph::data;
+
 use crate::{Fro, Solution, TaskResult};
 
 // Can add more shared vars here
 pub struct DustyShed {
-    data: Vec<String>,
+    common: HashMap<i32, i32>,
 }
 
-// Can be used to implement fancier task-specific parsing
 impl Fro for DustyShed {
     fn fro(input: &str) -> Self {
-        Self {
-            data: input.split('\n').map(|line| line.to_string()).collect(),
+        // Split input
+        let data: Vec<i32> = input
+            .split('\n')
+            .map(|line| line.parse::<i32>().unwrap())
+            .collect();
+
+        // Count occurencies
+        let mut common: HashMap<i32, i32> = HashMap::new();
+
+        for key in data {
+            common
+                .entry(key)
+                .and_modify(|entry| *entry += 1)
+                .or_insert(1);
         }
+
+        Self { common }
     }
 }
 
 // Main solvers
 impl Solution for DustyShed {
     fn silver(&self) -> TaskResult {
-        TaskResult::String("plii".to_string())
+        let mut heap = BinaryHeap::new();
+
+        // Sort dict with capped min-heap ordered by value
+        for (k, v) in &self.common {
+            heap.push(Reverse((v, k)));
+
+            if heap.len() > 3 {
+                heap.pop();
+            }
+        }
+
+        let ans: i32 = heap.into_iter().map(|Reverse((_, k))| k).product();
+
+        TaskResult::Usize(ans.try_into().unwrap())
     }
 
     fn gold(&self) -> TaskResult {
-        TaskResult::String("plaa".to_string())
+        let mut heap = BinaryHeap::new();
+        let mut ans: i32 = 0;
+
+        // Plain max heap this time, so you get 3 smallest entries
+        for (k, v) in &self.common {
+            heap.push(Reverse((v, k)));
+        }
+
+        if let (
+            Some(Reverse((v1, k1))),
+            Some(Reverse((v2, k2))),
+            Some(Reverse((v3, k3))),
+        ) = (heap.pop(), heap.pop(), heap.pop())
+        {
+            ans = k1 * k2 * k3;
+        }
+
+        TaskResult::Usize(ans.try_into().unwrap())
     }
 }
 
@@ -59,7 +108,7 @@ mod tests {
         let test_data = read_data_from_file("input/2026/test/01.txt");
         let queue = DustyShed::fro(&test_data);
 
-        assert_eq!(queue.silver(), TaskResult::Usize(0));
+        assert_eq!(queue.silver(), TaskResult::Usize(186276));
         assert_eq!(queue.gold(), TaskResult::Usize(0));
     }
 
