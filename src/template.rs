@@ -1,5 +1,5 @@
 /*
- * 2015 Advent of Code with Rust
+ * 2026 Advent of Code with Rust
  * Author: Antti Hakkarainen
  * https://github.com/ahakkar/
  **/
@@ -57,7 +57,7 @@ mod tests {
 
     #[test]
     fn test() {
-        let test_data = read_data_from_file("input/2015/test/0.txt");
+        let test_data = read_data_from_file("input/2026/test/0.txt");
         let queue = Template::fro(&test_data);
 
         assert_eq!(queue.silver(), TaskResult::Usize(0));
@@ -66,7 +66,7 @@ mod tests {
 
     #[test]
     fn real() {
-        let real_data = read_data_from_file("input/2015/real/0.txt");
+        let real_data = read_data_from_file("input/2026/real/0.txt");
         let queue = Template::fro(&real_data);
 
         assert_eq!(queue.silver(), TaskResult::Usize(0));

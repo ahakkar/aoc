@@ -85,6 +85,17 @@ pub mod y2025 {
 
 pub mod y2026 {
     pub mod day_01;
+    pub mod day_02;
+    //pub mod day_03;
+    //pub mod day_04;
+    //pub mod day_05;
+    //pub mod day_06;
+    //pub mod day_07;
+    //pub mod day_08;
+    //pub mod day_09;
+    //pub mod day_10;
+    //pub mod day_11;
+    //pub mod day_12;
 }
 
 use std::{
@@ -223,6 +234,7 @@ pub fn solve(year: &str, day: &str, input: &str) -> AocResult {
         },
         "2026" => match day {
             "01" => run_solution::<y2026::day_01::DustyShed>(input),
+            "02" => run_solution::<y2026::day_02::FulminatingFarmland>(input),
             _ => unreachable!(),
         },
         _ => unreachable!(),
