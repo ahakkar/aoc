@@ -17,7 +17,7 @@
 #![allow(clippy::useless_vec)]
 #![allow(clippy::collapsible_if)]
 
-use std::collections::HashSet;
+use std::{collections::HashSet, hash::Hash};
 
 use crate::{
     Fro, Solution, TaskResult,
@@ -67,7 +67,8 @@ impl Solution for FoggyForest {
             // Loop over horizontal edges only
             .filter(|(a, b)| a.y == b.y)
             // Check if the 3 other edges exist
-            .filter(|&&(a, b)| {
+            .filter(|edge| {
+                let (a, b) = **edge;
                 let down = Point2::new(0, b.x - a.x);
 
                 edges.contains(&(a + down, b + down))
@@ -80,7 +81,40 @@ impl Solution for FoggyForest {
     }
 
     fn gold(&self) -> TaskResult {
-        TaskResult::String("plaa".to_string())
+        let mut points: HashSet<Point2> = HashSet::new();
+        let mut sum = 0;
+
+        // Find points
+        let mut points = Vec::new();
+        for y in 0..self.map.rows() {
+            for x in 0..self.map.cols() {
+                let p = Point2::new(x as i64, y as i64);
+                if self.map.get_point(p) == Some(&'#') {
+                    points.push(p);
+                }
+            }
+        }
+
+        // Test every point pair as one edge of a possible square
+        for (i, &a) in points.iter().enumerate() {
+            for &b in &points[i + 1..] {
+                let dx = b.x - a.x;
+                let dy = b.y - a.y; // always >= 0 here
+
+                // Keep only one edge direction per square
+                if dy == 0 || dx < 0 {
+                    continue;
+                }
+
+                let v = Point2::new(-dy, dx);
+
+                if self.map.is_point(a + v, '#') && self.map.is_point(b + v, '#') {
+                    sum += 1;
+                }
+            }
+        }
+
+        TaskResult::Usize(sum)
     }
 }
 
@@ -130,7 +164,7 @@ mod tests {
         let real_data = read_data_from_file("input/2026/real/03.txt");
         let queue = FoggyForest::fro(&real_data);
 
-        assert_eq!(queue.silver(), TaskResult::Usize(0));
-        assert_eq!(queue.gold(), TaskResult::Usize(0));
+        assert_eq!(queue.silver(), TaskResult::Usize(6));
+        assert_eq!(queue.gold(), TaskResult::Usize(1929));
     }
 }
