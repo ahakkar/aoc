@@ -4,32 +4,20 @@
  * https://github.com/ahakkar/
  **/
 
-#![allow(dead_code)]
-#![allow(unused_parens)]
-#![allow(unused_imports)]
-#![allow(unused_variables)]
-#![allow(unused_mut)]
-#![allow(unused_assignments)]
-#![allow(clippy::needless_return)]
-#![allow(clippy::needless_range_loop)]
-#![allow(clippy::only_used_in_recursion)]
-#![allow(clippy::never_loop)]
-#![allow(clippy::useless_vec)]
-#![allow(clippy::collapsible_if)]
-
-use std::{collections::HashSet, hash::Hash};
-
 use crate::{
     Fro, Solution, TaskResult,
     util::{direction::Direction, grid::XyGrid, point2::Point2},
 };
 use grid::Grid;
 use num_integer::sqrt;
+use std::collections::HashSet;
 
 // Can add more shared vars here
 pub struct FoggyForest {
     map: Grid<char>,
 }
+
+const PCHAR: char = '#';
 
 // Can be used to implement fancier task-specific parsing
 impl Fro for FoggyForest {
@@ -52,9 +40,9 @@ impl Solution for FoggyForest {
         // Find edges
         for y in 0..self.map.rows() {
             for x in 0..self.map.cols() {
-                if self.map.get(y, x) == Some(&'#') {
-                    let start = Point2::new(x as i64, y as i64);
+                let start = Point2::new(x as i64, y as i64);
 
+                if self.map.is_point(start, PCHAR) {
                     for dir in [Direction::East, Direction::South] {
                         self.recurse(&mut start.step(dir), start, &mut edges, dir);
                     }
@@ -81,15 +69,14 @@ impl Solution for FoggyForest {
     }
 
     fn gold(&self) -> TaskResult {
-        let mut points: HashSet<Point2> = HashSet::new();
+        let mut points = Vec::new();
         let mut sum = 0;
 
         // Find points
-        let mut points = Vec::new();
         for y in 0..self.map.rows() {
             for x in 0..self.map.cols() {
                 let p = Point2::new(x as i64, y as i64);
-                if self.map.get_point(p) == Some(&'#') {
+                if self.map.is_point(p, PCHAR) {
                     points.push(p);
                 }
             }
@@ -108,7 +95,7 @@ impl Solution for FoggyForest {
 
                 let v = Point2::new(-dy, dx);
 
-                if self.map.is_point(a + v, '#') && self.map.is_point(b + v, '#') {
+                if self.map.is_point(a + v, PCHAR) && self.map.is_point(b + v, PCHAR) {
                     sum += 1;
                 }
             }
@@ -134,7 +121,7 @@ impl FoggyForest {
             return;
         }
         // Found 1 edge
-        if res == Some(&'#') {
+        if res == Some(&PCHAR) {
             edges.insert((start, *next));
         }
         // Continue search
