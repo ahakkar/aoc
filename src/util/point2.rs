@@ -26,13 +26,19 @@ pub struct Point2 {
 }
 
 impl fmt::Display for Point2 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    fn fmt(
+        &self,
+        f: &mut fmt::Formatter<'_>,
+    ) -> fmt::Result {
         write!(f, "({}, {})", self.x, self.y)
     }
 }
 
 impl fmt::Debug for Point2 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    fn fmt(
+        &self,
+        f: &mut fmt::Formatter<'_>,
+    ) -> fmt::Result {
         write!(f, "[{}, {}]", self.x, self.y)
     }
 }
@@ -40,7 +46,10 @@ impl fmt::Debug for Point2 {
 impl Point2 {
     #[inline]
     #[must_use]
-    pub const fn new(x: i64, y: i64) -> Self {
+    pub const fn new(
+        x: i64,
+        y: i64,
+    ) -> Self {
         Point2 { x, y }
     }
 
@@ -62,20 +71,48 @@ impl Point2 {
         None
     }
 
-    pub fn step(self, dir: Direction) -> Self {
+    #[must_use]
+    pub fn step(
+        self,
+        dir: Direction,
+    ) -> Self {
         self + dir.to_vector()
     }
 
-    pub const fn square_area(a: &Point2, b: &Point2) -> usize {
+    pub fn step_mut(
+        &mut self,
+        dir: Direction,
+    ) {
+        *self += dir.to_vector();
+    }
+
+    pub const fn square_area(
+        a: &Point2,
+        b: &Point2,
+    ) -> usize {
         ((a.x - b.x + 1).abs() * (a.y - b.y + 1).abs()) as usize
     }
 
-    pub const fn width(a: &Point2, b: &Point2) -> usize {
+    pub const fn width(
+        a: &Point2,
+        b: &Point2,
+    ) -> usize {
         (a.x - b.x).unsigned_abs() as usize + 1
     }
 
-    pub const fn height(a: &Point2, b: &Point2) -> usize {
+    pub const fn width_of(ab: &(Point2, Point2)) -> usize {
+        (ab.0.x - ab.1.x).unsigned_abs() as usize + 1
+    }
+
+    pub const fn height(
+        a: &Point2,
+        b: &Point2,
+    ) -> usize {
         (a.y - b.y).unsigned_abs() as usize + 1
+    }
+
+    pub const fn height_of(ab: &(Point2, Point2)) -> usize {
+        (ab.0.y - ab.1.y).unsigned_abs() as usize + 1
     }
 
     /// Checks if the coordinate is within a rectangular area defined by two other coordinates.
@@ -97,11 +134,18 @@ impl Point2 {
     /// let end = Point2::new(5, 5);
     /// assert_eq!(point.fits_bounds(&start, &end), true);
     ///
-    pub fn fits_bounds(&self, start: &Point2, end: &Point2) -> bool {
+    pub fn fits_bounds(
+        &self,
+        start: &Point2,
+        end: &Point2,
+    ) -> bool {
         self.x >= start.x && self.x <= end.x && self.y >= start.y && self.y <= end.y
     }
 
-    pub fn neighbour(&self, dir: Direction) -> Point2 {
+    pub fn neighbour(
+        &self,
+        dir: Direction,
+    ) -> Point2 {
         let (dx, dy): (i64, i64) = match dir {
             Direction::East => (1, 0),
             Direction::North => (0, -1),
@@ -125,13 +169,19 @@ impl Add for Point2 {
     type Output = Self;
 
     #[inline]
-    fn add(self, rhs: Self) -> Self {
+    fn add(
+        self,
+        rhs: Self,
+    ) -> Self {
         Point2::new(self.x + rhs.x, self.y + rhs.y)
     }
 }
 
 impl AddAssign for Point2 {
-    fn add_assign(&mut self, other: Self) {
+    fn add_assign(
+        &mut self,
+        other: Self,
+    ) {
         *self = Self {
             x: self.x + other.x,
             y: self.y + other.y,
@@ -143,7 +193,10 @@ impl Sub for Point2 {
     type Output = Self;
 
     #[inline]
-    fn sub(self, rhs: Self) -> Self {
+    fn sub(
+        self,
+        rhs: Self,
+    ) -> Self {
         Point2::new(self.x - rhs.x, self.y - rhs.y)
     }
 }

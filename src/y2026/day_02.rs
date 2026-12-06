@@ -4,24 +4,8 @@
  * https://github.com/ahakkar/
  **/
 
-#![allow(dead_code)]
-#![allow(unused_parens)]
-#![allow(unused_imports)]
-#![allow(unused_variables)]
-#![allow(unused_mut)]
-#![allow(unused_assignments)]
-#![allow(unused_must_use)]
-#![allow(clippy::needless_return)]
-#![allow(clippy::needless_range_loop)]
-#![allow(clippy::only_used_in_recursion)]
-#![allow(clippy::never_loop)]
-#![allow(clippy::useless_vec)]
-#![allow(clippy::collapsible_if)]
-#![allow(clippy::explicit_counter_loop)]
-
-use std::{collections::HashMap, hash::Hash};
-
 use crate::{Fro, Solution, TaskResult};
+use std::collections::HashMap;
 
 // Can add more shared vars here
 pub struct FulminatingFarmland {
@@ -88,7 +72,7 @@ impl Solution for FulminatingFarmland {
             for candidate_distance in (1..=6).rev() {
                 let target = (current_position + candidate_distance) % 6;
                 let next = &self.first.iter().find(|(_, v)| **v == target).unwrap().0;
-                let mut chars_left = counts.get_mut(next).unwrap();
+                let chars_left = counts.get_mut(next).unwrap();
 
                 if *chars_left > 0 {
                     *chars_left -= 1;
